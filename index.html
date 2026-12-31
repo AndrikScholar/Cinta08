@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Cinta 08 · Grabadora antigua</title
+  ><meta
+    name="description"
+    content="Graba tu voz o carga un audio, aplica el efecto de grabadora antigua y descarga el resultado en MP3 o WAV."
+  /><meta name="theme-color" content="#1c2524" />
+  <link rel="manifest" href="/app.webmanifest" /><link
+    rel="apple-touch-icon"
+    href="/icon192.png"
+  /><link rel="icon" href="/icon192.png" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <main>
+    <section class="deck">
+      <header>
+        <div class="brand"><i></i>CINTA<span>08</span></div>
+        <small class="desc">Estudio de<br />audio</small>
+        <div class="speaker"></div>
+        <div id="meters" aria-hidden="true"></div>
+        <button id="install">Instalar</button
+        ><small class="power"><b class="led"></b>ON</small>
+      </header>
+      <div class="grid">
+        <section>
+          <div class="bay" id="bay" title="Arrastra aquí un archivo de audio">
+            <svg
+              viewBox="0 0 420 257"
+              aria-label="Casete de audio, cara A"
+              role="img"
+            >
+              <defs>
+                <linearGradient id="case" x2=".2" y2="1">
+                  <stop stop-color="#454744" />
+                  <stop offset="1" stop-color="#151917" />
+                </linearGradient>
+                <pattern
+                  id="ribs"
+                  width="4"
+                  height="4"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M0 0H4" stroke="#ffffff" opacity=".16" />
+                </pattern>
+                <pattern
+                  id="tape"
+                  width="4"
+                  height="4"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect width="4" height="4" fill="#372521" />
+                  <path d="M0 0H4" stroke="#634139" />
+                </pattern>
+                <g id="hub">
+                  <circle
+                    r="28"
+                    fill="#101411"
+                    stroke="#0b0d0c"
+                    stroke-width="5"
+                  />
+                  <circle
+                    r="23"
+                    stroke="#ded8c6"
+                    fill="none"
+                    stroke-width="7"
+                  />
+                  <rect
+                    width="9"
+                    height="10"
+                    x="-4.5"
+                    y="-23"
+                    rx="1"
+                    fill="#eae5d6"
+                    transform="rotate(0)"
+                  />
+                  <rect
+                    width="9"
+                    height="10"
+                    x="-4.5"
+                    y="-23"
+                    rx="1"
+                    fill="#eae5d6"
+                    transform="rotate(60)"
+                  />
+                  <rect
+                    width="9"
+                    height="10"
+                    x="-4.5"
+                    y="-23"
+                    rx="1"
+                    fill="#eae5d6"
+                    transform="rotate(120)"
+                  />
+                  <rect
+                    width="9"
+                    height="10"
+                    x="-4.5"
+                    y="-23"
+                    rx="1"
+                    fill="#eae5d6"
+                    transform="rotate(180)"
+                  />
+                  <rect
+                    width="9"
+                    height="10"
+                    x="-4.5"
+                    y="-23"
+                    rx="1"
+                    fill="#eae5d6"
+                    transform="rotate(240)"
+                  />
+                  <rect
+                    width="9"
+                    height="10"
+                    x="-4.5"
+                    y="-23"
+                    rx="1"
+                    fill="#eae5d6"
+                    transform="rotate(300)"
+                  />
+                  <circle
+                    r="9"
+                    stroke="#545854"
+                    stroke-width="2"
+                    fill="#1e2120"
+                  />
+                </g>
+                <g id="screw">
+                  <circle r="5.5" fill="#121310" stroke="#71736d" />
+                  <path
+                    d="M-3 -1L3 1M-1 3L1 -3"
+                    stroke="#a7a698"
+                    stroke-width="1.5"
+                  />
+                </g>
+                <clipPath id="window">
+                  <rect x="164" y="89" width="92" height="41" rx="5" />
+                </clipPath>
+              </defs>
+              <rect
+                x="2"
+                y="2"
+                width="416"
+                height="252"
+                rx="14"
+                fill="url(#case)"
+                stroke="#666862"
+                stroke-width="2"
+              />
+              <rect
+                x="4"
+                y="5"
+                width="412"
+                height="246"
+                rx="13"
+                fill="url(#ribs)"
+              />
+              <rect
+                x="20"
+                y="19"
+                width="380"
+                height="182"
+                rx="10"
+                fill="#f4eedb"
+                stroke="#1c211e"
+                stroke-width="4"
+              />
+              <path fill="#e65325" d="M22 87H398V154H22Z" />
+              <path fill="#eba637" d="M22 157H398V169H22Z" />
+              <path fill="#158481" d="M22 172H398V182H22Z" />
+              <rect
+                x="34"
+                y="33"
+                width="33"
+                height="34"
+                rx="3"
+                fill="#1d2420"
+              />
+              <text x="41" y="59" fill="#faf4df" style="font: bold 25px Arial">
+                A
+              </text>
+              <path d="M79 50H318M79 67H318" stroke="#8f8e84" />
+              <text
+                id="cassLabel"
+                x="84"
+                y="63"
+                fill="#172929"
+                transform="rotate(-3 85 61)"
+                style="font: italic bold 21px Georgia"
+              >
+                Deja tu mensaje
+              </text>
+              <text
+                x="328"
+                y="59"
+                fill="#18221e"
+                style="font: italic 900 31px Arial"
+              >
+                C60
+              </text>
+              <rect
+                x="80"
+                y="72"
+                width="260"
+                height="76"
+                rx="32"
+                fill="#151a17"
+                stroke="#3e423c"
+                stroke-width="4"
+              />
+              <g clip-path="url(#window)">
+                <rect x="164" y="89" width="92" height="41" fill="#928e79" />
+                <circle
+                  id="leftTape"
+                  cx="121"
+                  cy="110"
+                  r="85"
+                  fill="url(#tape)"
+                />
+                <circle
+                  id="rightTape"
+                  cx="299"
+                  cy="110"
+                  r="48"
+                  fill="url(#tape)"
+                />
+              </g>
+              <path
+                d="M171 119v9m10-6v6m10-9v9m10-6v6m10-9v9m10-6v6m10-9v9m10-6v6m10-9v9"
+                stroke="#f6ecd6"
+              />
+              <g transform="translate(121 110)">
+                <g class="reel"><use href="#hub" /></g>
+              </g>
+              <g transform="translate(299 110)">
+                <g class="reel"><use href="#hub" /></g>
+              </g>
+              <text
+                x="34"
+                y="195"
+                style="font: bold 10px Consolas; letter-spacing: 1px"
+              >
+                NORMAL POSITION
+              </text>
+              <text x="308" y="195" style="font: bold 10px Consolas">
+                TYPE I · 60 MIN
+              </text>
+              <path
+                d="M63 252L78 210H342L357 252Z"
+                stroke="#595b54"
+                stroke-width="2"
+                fill="#252824"
+              />
+              <g fill="#0e110e" stroke="#6a6f66">
+                <circle cx="113" cy="235" r="9" />
+                <circle cx="307" cy="235" r="9" />
+                <rect x="150" y="225" width="15" height="16" rx="4" />
+                <rect x="255" y="225" width="15" height="16" rx="4" />
+              </g>
+              <use href="#screw" x="13" y="14" />
+              <use href="#screw" x="407" y="14" />
+              <use href="#screw" x="13" y="242" />
+              <use href="#screw" x="407" y="242" />
+              <use href="#screw" x="210" y="224" />
+            </svg>
+          </div>
+          <div class="source">
+            <button id="loadBtn" class="mainbtn">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" /></svg
+              >Cargar audio</button
+            ><button id="record" aria-pressed="false">Grabar voz</button
+            ><button id="demo">Probar con voz</button>
+          </div>
+          <div class="inputs">
+            <select id="device" aria-label="Micrófono">
+              <option value="">Micrófono predeterminado</option>
+            </select>
+            <div class="monitor">
+              <meter
+                aria-label="Nivel de entrada"
+                id="level"
+                min="0"
+                max="60"
+                value="0"
+              ></meter
+              ><span id="micInfo">Al grabar podrás comprobar la señal.</span>
+            </div>
+          </div>
+          <input
+            hidden
+            id="file"
+            type="file"
+            accept=".mp3,.wav,.m4a,.ogg,.flac,audio/*"
+          />
+        </section>
+        <section>
+          <div class="settings">
+            <h1>Efecto de audio</h1>
+            <button class="bare" id="reset">Restablecer</button>
+          </div>
+          <select id="preset" aria-label="Efecto"></select>
+          <div class="options">
+            <label class="switch"
+              ><input type="checkbox" id="beep" checked />Pitido inicial</label
+            ><label class="switch"
+              ><input id="eight" type="checkbox" />Degradar a 8 bits</label
+            >
+          </div>
+          <div id="sliders"></div>
+        </section>
+      </div>
+      <div class="lcd">
+        <div class="row">
+          <strong id="name">Arrastra un MP3 o graba tu voz</strong
+          ><span id="time">00:00 / 00:00</span>
+        </div>
+        <canvas
+          id="wave"
+          width="1440"
+          height="134"
+          role="slider"
+          tabindex="0"
+          aria-label="Posición del audio"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        ></canvas>
+        <div class="labels">
+          <span id="status" role="status">Esperando audio</span
+          ><span id="spec">MONO · 8 kHz · 16 bits</span>
+        </div>
+      </div>
+      <details id="edit">
+        <summary>Editar toma <span id="spanInfo"></span></summary>
+        <fieldset
+          id="tools"
+          style="padding: 0; border: 0; margin: 0; min-width: 0"
+        >
+          <canvas
+            id="trim"
+            width="1200"
+            height="90"
+            aria-label="Selección en el audio original"
+          ></canvas>
+          <div class="editgrid">
+            <div class="ctrl">
+              <div class="row">
+                <label for="a">Inicio</label><output id="aV"></output>
+              </div>
+              <input
+                type="range"
+                id="a"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="ctrl">
+              <div class="row">
+                <label for="b">Final</label><output id="bV"></output>
+              </div>
+              <input
+                type="range"
+                id="b"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <label class="switch"
+              ><input id="fadeIn" type="checkbox" />Entrada suave</label
+            ><label class="switch"
+              ><input id="fadeOut" type="checkbox" />Salida suave</label
+            ><label class="switch"
+              ><input id="reverse" type="checkbox" />Invertir</label
+            ><button class="bare" id="undo">Restaurar toma</button>
+          </div>
+        </fieldset>
+      </details>
+      <section class="transport">
+        <div class="group">
+          <button
+            id="rew"
+            title="Volver al inicio"
+            aria-label="Volver al inicio"
+            disabled
+          >
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M5 5v14M19 5 8 12l11 7z" fill="currentColor" />
+            </svg></button
+          ><button
+            class="dark"
+            id="play"
+            disabled
+            aria-label="Reproducir"
+          ></button>
+        </div>
+        <div class="pair">
+          <button id="dry" aria-pressed="false">Original</button
+          ><button id="wet" aria-pressed="true">Con efecto</button>
+        </div>
+        <div class="group">
+          <select aria-label="Formato de descarga" id="format">
+            <option>MP3</option>
+            <option>WAV</option></select
+          ><select aria-label="Calidad de descarga" id="quality"></select
+          ><button class="mainbtn" id="export" disabled>
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M12 3v13m-6-6 6 6 6-6M4 16v5h16v-5" /></svg
+            >Descargar
+          </button>
+        </div>
+      </section>
+    </section>
+    <footer>
+      <span>Procesado local · Tus archivos se quedan en este dispositivo.</span
+      ><span
+        ><a href="https://github.com/AndrikScholar/Cinta08"
+          >AndrikScholar · GitHub ↗</a
+        ></span
+      >
+    </footer>
+  </main>
+  <dialog id="help">
+    <h2>Instalar Cinta 08</h2>
+    <p>
+      En iPhone o iPad, abre Safari, pulsa Compartir y elige «Añadir a pantalla
+      de inicio».
+    </p>
+    <p>
+      En Chrome o Edge, abre el menú y busca «Instalar aplicación» o «Añadir a
+      pantalla de inicio». Si no aparece, puedes seguir usando el editor en esta
+      pestaña.
+    </p>
+    <form method="dialog"><button class="mainbtn">Cerrar</button></form>
+  </dialog>
+  <script src="/app.js"></script>
+</html>
